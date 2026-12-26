@@ -10,6 +10,8 @@ Duel Compass helps Yu-Gi-Oh! (YGO) players and developers connect AI agents to c
 - Supports card search and alternate art, OCG rule and FAQ evidence, deck study and editing, replay analysis, fixed or random opening hands, and local duel simulation. MCP Apps clients can render the interactive multi-card lookup interface; other stdio-compatible clients can read tool text.
 - Complete card databases, artwork, official Q&A snapshots, and third-party duel executables are not bundled. Data provenance and licenses are documented in [DATA_SOURCES.md](docs/DATA_SOURCES.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Engine results are not official rulings.
 
+**AstrBot plugin:** [Duel Compass for AstrBot / 游戏王查卡、裁定、卡组助手](https://github.com/whiteball-shiro/astrbot_plugin_duel_compass) is a free standalone chat-bot adapter with online card/FAQ/banlist lookup and offline deck math, with optional local rule-evidence integration.
+
 **Portable agent skill:** [Duel Compass on Agensi](https://www.agensi.io/skills/duel-compass-yu-gi-oh-deck-ruling-research) is a separate free edition focused on deck checks, comparisons, opening-hand probability, and source-backed card research. It does not include the complete local MCP duel engine.
 
 ---
