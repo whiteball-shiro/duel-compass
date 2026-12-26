@@ -1,5 +1,19 @@
 # Duel Compass / 决斗罗盘
 
+**Yu-Gi-Oh! MCP server and AI agent toolkit** for card lookup, source-backed OCG rulings, deck building and learning, banlist checks, replay analysis, and local duel simulation.
+
+Duel Compass helps Yu-Gi-Oh! (YGO) players and developers connect AI agents to card research and a local duel engine through the Model Context Protocol (MCP). It is an independent community project, not affiliated with Konami.
+
+**English quick start:**
+- Requirements: Node.js 22 or 24, Git 2.25+, and network access to npm, GitHub, and rule sources.
+- Clone this repository, run `npm ci` and `npm run data:init`, then connect the stdio MCP server using the configuration in [连接 MCP / Connect MCP](#连接-mcp).
+- Supports card search and alternate art, OCG rule and FAQ evidence, deck study and editing, replay analysis, fixed or random opening hands, and local duel simulation. MCP Apps clients can render the interactive multi-card lookup interface; other stdio-compatible clients can read tool text.
+- Complete card databases, artwork, official Q&A snapshots, and third-party duel executables are not bundled. Data provenance and licenses are documented in [DATA_SOURCES.md](docs/DATA_SOURCES.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Engine results are not official rulings.
+
+**Portable agent skill:** [Duel Compass on Agensi](https://www.agensi.io/skills/duel-compass-yu-gi-oh-deck-ruling-research) is a separate free edition focused on deck checks, comparisons, opening-hand probability, and source-backed card research. It does not include the complete local MCP duel engine.
+
+---
+
 面向 AI Agent 的游戏王 MCP 工具集：查卡、禁限表、来源可追溯的 OCG 规则检索、卡组学习、录像分析和本地决斗引擎。
 
 Duel Compass 基于 [inoribea/ygo-ai](https://github.com/inoribea/ygo-ai) 扩展，复用 [coldiceh/ocg-ruling-assistant](https://github.com/coldiceh/ocg-ruling-assistant) 的检索模块，并通过其资料快照检索 [lucays/OCG-Rule-documentation](https://github.com/lucays/OCG-Rule-documentation) 的社区规则整理。各项目的具体用途与许可见下方来源说明。本项目为社区工具，与 Konami 无官方隶属关系。
