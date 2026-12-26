@@ -67,6 +67,15 @@ test('exact source question may be a candidate, while near match, extra card and
   assert.equal(stale.data.qa[0].stale, true);
 });
 
+test('snapshot status accounts for both complete and discovery-only Q&A', () => {
+  const complete = snapshotStatus(fixture({ complete: true }));
+  assert.equal(complete.completeQaCount, 1);
+  assert.equal(complete.qaDiscoveryOnlyCount, 0);
+  const discovery = snapshotStatus(fixture({ complete: false }));
+  assert.equal(discovery.completeQaCount, 0);
+  assert.equal(discovery.qaDiscoveryOnlyCount, 1);
+});
+
 test('index-only content cannot become an official complete answer', async () => {
   const result = await queryRulings({ action: 'search', query: '「测试甲兽」能发动吗？', cardNames: ['测试甲兽'] }, { snapshot: fixture({ complete: false }), now: Date.parse(date) });
   assert.equal(result.data.qa[0].isDirect, false);
@@ -121,7 +130,14 @@ test('installed real snapshot resolves Chinese name variants and Duel Compass pa
   const status = snapshotStatus(snapshot);
   assert.ok(status.sources.rules.count >= 20);
   assert.ok(status.sources.faq.count >= 1000);
-  assert.ok(status.qaDiscoveryOnlyCount > 0);
+  // Upstream may now provide complete text for every Q&A record. Require
+  // coverage and consistent classification, not an artificial incomplete item.
+  assert.ok(status.sources.qa.count >= 10000);
+  assert.equal(status.completeQaCount + status.qaDiscoveryOnlyCount, status.sources.qa.count);
+  assert.ok(snapshot.qa.every(q => q.hasCompleteText
+    ? Boolean(q.question && q.answer && q.sourceAuthority === 'official_qa_mirror')
+    : q.sourceAuthority === 'qa_index_candidate'));
+
 });
 
 test('model host exposes installed evidence and rejects unauthorized refresh', { skip: process.env.DUEL_COMPASS_INTEGRATION !== '1' }, async () => {
